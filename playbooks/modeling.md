@@ -61,6 +61,13 @@
 - 用户未回复或临近截止：**默认中庸**，记录 `default (no user response)`；不得擅自选创新。
 - 未选的两档留作论文 Model Justification 的候选对比。
 
+### 3.6 读文献（不只是搜）
+
+- 按 `tools/paper_search/references/reading_and_analysis.md` 的三遍法读候选方法（Pass 1 筛选 → Pass 2 方法理解 → Pass 3 只对选中 / 创新档精读）。
+- 产出 `PROJECT_ROOT/文献阅读卡.md`（模板 `tools/paper_search/templates/文献阅读卡.md`）：方法卡 + 方法对比矩阵 + 迁移差异；读到什么程度要标（abstract / method / full）。
+- 三档方案的"文献"列写**方法要点 + 适配点**，不只贴 DOI；把迁移差异写进 `题目分析报告.md §2.4`。
+- 只引用读过的（abstract-only 要标注）；找不到全文就换一篇，不编造。
+
 ### 4. 算法设计
 
 - 求解步骤 / 流程；评价指标（含单位）；关键参数及范围（为敏感性分析留参数表）。
