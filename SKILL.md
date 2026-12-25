@@ -161,7 +161,8 @@ agent_created: true
 | LaTeX 导出（A 线） | `tools/latex/SKILL.md` | `references/LaTeX模板-mcmthesis-2026.md` |
 | Word 导出（B 线） | `tools/docx/SKILL.md` | `references/美赛论文排版规范.md` |
 | AI 报告 | `references/AI使用报告/README.md` | `规范与红线.md`、`报告结构模板.md`、`一致性自检清单.md` |
-| PDF / Excel / 论文搜索 | `tools/pdf/SKILL.md`、`tools/xlsx/SKILL.md`、`tools/paper_search/SKILL.md` | — |
+| 论文搜索 | `tools/paper_search/SKILL.md` | OpenAlex / arXiv / CrossRef（免费；年份 / 排序 / DOI 核验；`tools/paper_search/references/search_strategy.md`） |
+| PDF / Excel | `tools/pdf/SKILL.md`、`tools/xlsx/SKILL.md` | — |
 
 ## 关键原则
 

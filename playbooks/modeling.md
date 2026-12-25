@@ -43,7 +43,8 @@
 
 ### 3. 模型选择（美赛核心）
 
-- 先搜集：`assets/README.md`（题型→算法）、`references/建模常见模式.md`（组合）是**速查起点，不是白名单**；同时用 `tools/paper_search` 检索文献（含近 3–5 年新方法，记 DOI）。
+- 先搜集：`assets/README.md`、`references/建模常见模式.md` 是**速查起点，不是白名单**；同时用 `tools/paper_search`：OpenAlex（默认 / 广泛；可 `--year-from` + `--sort`）、arXiv（`arxiv_search.py`，近 1–2 年新预印本）、CrossRef（`crossref_search.py`，免费回退 + DOI 复核）；策略见 `tools/paper_search/references/search_strategy.md`。
+- 引用前用 `--doi` 复核；每档至少 1 条近 5 年（创新档优先近 3 年）。
 - 列候选；写 `2.1 Justification of Model Choice`：
   - 每个候选的适用性 / 代价；
   - 为什么本题的数据规模 / 机理 / 约束选它；
