@@ -25,47 +25,8 @@ import sys
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# 美赛题号 → 推荐算法 映射（与 SKILL.md「题型速查」保持一致）
-# ⚠️ 修改题型推荐后必须同步更新本表。
+# 常见模型/算法关键词（中英文），仅用于从文档中识别"所选模型"名称
 # ---------------------------------------------------------------------------
-TYPE_MODEL_MAP = {
-    "连续型": ["微分方程", "动力系统", "最优控制", "ODE", "PDE", "finite difference",
-               "finite element", "Runge-Kutta", "stability analysis", "Lotka-Volterra",
-               "bifurcation", "phase plane"],
-    "Continuous": ["ODE", "PDE", "differential equation", "dynamical system",
-                   "optimal control", "Runge-Kutta", "finite difference",
-                   "Lotka-Volterra", "bifurcation", "phase plane"],
-    "离散型": ["整数规划", "线性规划", "图论", "组合优化", "最短路径", "Dijkstra", "Floyd",
-               "TSP", "遗传算法", "模拟退火", "粒子群", "MILP", "branch and bound",
-               "差分进化", "禁忌搜索", "CP-SAT"],
-    "Discrete": ["integer programming", "MILP", "linear programming", "graph",
-                 "Dijkstra", "TSP", "genetic algorithm", "simulated annealing",
-                 "particle swarm", "branch and bound", "differential evolution",
-                 "tabu search", "CP-SAT"],
-    "数据洞察": ["回归", "ARIMA", "SARIMA", "Prophet", "LSTM", "XGBoost", "随机森林",
-                 "聚类", "K-Means", "PCA", "熵权法", "TOPSIS", "时间序列",
-                 "贝叶斯", "GARCH", "梯度提升", "空间自相关", "莫兰指数"],
-    "Data": ["regression", "ARIMA", "SARIMA", "Prophet", "LSTM", "XGBoost",
-             "random forest", "clustering", "K-Means", "PCA", "time series",
-             "Bayesian", "MCMC", "GARCH", "gradient boosting", "LightGBM",
-             "Gaussian process", "spatial autocorrelation", "Moran"],
-    "运筹": ["图论", "网络", "最短路径", "最大流", "最小费用流", "排队论", "整数规划",
-             "network", "graph", "shortest path", "max flow", "queuing"],
-    "网络科学": ["图论", "网络", "PageRank", "中心性", "社群发现", "多层网络",
-                 "network", "graph", "PageRank", "centrality", "community detection"],
-    "Network": ["network", "graph", "PageRank", "centrality", "community detection",
-                "multilayer"],
-    "可持续性": ["AHP", "层次分析法", "TOPSIS", "熵权法", "DEA", "数据包络", "系统动力学",
-                 "情景模拟", "耦合协调", "模糊综合评价", "system dynamics", "scenario",
-                 "entropy weight", "coupling coordination", "fuzzy"],
-    "Sustainability": ["AHP", "TOPSIS", "entropy weight", "DEA", "system dynamics",
-                       "scenario simulation"],
-    "政策": ["AHP", "TOPSIS", "博弈", "系统动力学", "情景模拟", "综合评价",
-             "game theory", "system dynamics", "scenario", "policy"],
-    "Policy": ["game theory", "system dynamics", "scenario", "AHP", "TOPSIS", "policy"],
-}
-
-# 常见模型/算法关键词（中英文），用于从文档中识别"所选模型"
 MODEL_KEYWORDS = [
     # 中文
     "线性规划", "整数规划", "0-1规划", "非线性规划", "动态规划", "多目标优化",
@@ -92,14 +53,14 @@ MODEL_KEYWORDS = [
     "neural network", "isolation forest", "graph neural", "Markov", "queuing",
     "graph theory", "max flow", "min-cost flow", "system dynamics",
     "game theory", "agent-based",
-    # 英文（补：美赛高频方法，避免"不在资源库/选型需复核"的假 WARN）
+    # 英文（补：美赛高频方法，用于识别）
     "Bayesian", "Bayes", "MCMC", "fuzzy", "Lotka-Volterra", "logistic",
     "GARCH", "gradient boosting", "LightGBM", "CatBoost",
     "Gaussian process", "kriging", "GWR", "geographically weighted",
     "spatial autocorrelation", "Moran", "differential evolution",
     "tabu search", "projection pursuit", "coupling coordination",
     "CP-SAT", "metapopulation", "SIR", "SEIR",
-    # 文献 / 新方法（资源库是速查不是白名单；仅用于识别方法名，不代表必须在库内）
+    # 文献 / 新方法（仅用于识别方法名）
     "Transformer", "attention", "reinforcement learning", "强化学习", "diffusion model",
     "PINN", "physics-informed", "Koopman", "Kalman", "hidden Markov", "HMM",
     "GRU", "autoencoder", "state space", "state-space", "Bayesian optimization",
@@ -213,11 +174,6 @@ FIGURE_FIRST_RE = re.compile(
 
 CJK_RE = re.compile(r"[一-鿿]")
 CJK_PUNCT_RE = re.compile(r"[，。、；：？！（）《》“”‘’—…]")
-
-# 脚本位于 tools/review/scripts/，仓库根在其三级父目录
-REPO_ROOT = Path(__file__).resolve().parents[3]
-ASSETS_DIR = REPO_ROOT / "assets"
-
 
 class CheckReport:
     """收集检查项，统一输出。"""
@@ -519,39 +475,9 @@ def check_model_selection(report, project):
     chosen = sorted(set(match_keywords(sec_model, MODEL_KEYWORDS)))
     if not chosen:
         report.add("WARN", "模型选择区未识别到关键词表中的方法名——请写模型/算法的英文全名 + 文献 DOI；"
-                           "资源库是速查、不是白名单，文献新方法/自研方法同样可用（只需写清 justification）")
+                           "以本题 justification 与文献为准（本 skill 不内置算法库）")
         return
     report.add("PASS", f"识别到所选模型/算法：{'、'.join(chosen[:10])}")
-
-    # 1) 模型 ↔ 题号/题型 交叉核验
-    type_text = find_section(text, "1.3 Problem Type") or find_section(text, "1.3 问题类型")
-    matched_types = [t for t in TYPE_MODEL_MAP if t.lower() in type_text.lower()]
-    if not matched_types:
-        report.add("WARN", "1.3 Problem Type 未映射到题号/题型分类，跳过交叉核验（请写明 MCM A–F 或题型）")
-    else:
-        rec = set()
-        for t in matched_types:
-            rec.update(TYPE_MODEL_MAP[t])
-        overlap = [c for c in chosen
-                   if any(c.lower() in r.lower() or r.lower() in c.lower() for r in rec)]
-        if overlap:
-            report.add("PASS", f"所选模型与题型（{'、'.join(matched_types)}）推荐算法匹配：{'、'.join(overlap[:8])}")
-        else:
-            report.add("WARN", f"所选模型 {'、'.join(chosen[:6])} 不在该题型推荐表中——推荐表是速查、不是白名单；"
-                               "以本题数据/机理/约束 + 文献依据为准（人工复核）")
-
-    # 2) 模型在算法资源库中存在性
-    in_lib, not_in_lib = [], []
-    if ASSETS_DIR.exists():
-        lib_text = "\n".join(read_text(a) for a in sorted(ASSETS_DIR.glob("0*.md"))).lower()
-    else:
-        lib_text = ""
-    for c in chosen:
-        (in_lib if has_keyword(lib_text, c) else not_in_lib).append(c)
-    if in_lib:
-        report.add("PASS", f"所选模型在算法资源库中：{'、'.join(in_lib[:8])}")
-    if not_in_lib:
-        report.add("WARN", f"所选模型不在资源库速查表（允许：文献方法/自研扩展；须写英文全名 + 文献 DOI + Justification）：{'、'.join(not_in_lib[:6])}")
 
     # 3) Justification（美赛核心）
     just = find_section(text, "2.1 Justification of Model Choice")

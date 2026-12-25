@@ -32,7 +32,7 @@ python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --p
 
 | 维度 | 检查项（全部可验证） | 输出级别 |
 |------|--------------------|---------|
-| **模型选型合理性** | 识别所选模型/算法；与 A–F 题型推荐算法交叉核验；模型是否在算法资源库(`assets/`)中；**2.1 Justification of Model Choice 是否有实质内容**；参考文献信息是否记录 | FAIL / WARN |
+| **模型选型合理性** | 识别所选模型/算法；**不要求命中预置算法库/推荐表**（模型能力 + 文献）；**2.1 Justification of Model Choice 是否有实质内容**；参考文献信息是否记录 | FAIL / WARN |
 | **验证计划完备性** | 建模阶段的 Validation Plan 是否覆盖 **error / sensitivity / stability** 三件套 | FAIL / WARN |
 | **数据有效性** | data/ 文件可解析；行列数；缺失值；重复行；空列；预处理是否文档化 | FAIL / WARN |
 | **数据来源可追溯** | `数据来源台账.md`/`data/README.md` 是否存在；含 Dataset/URL/Access date/License/Citation；外部数据缺来源 FAIL | FAIL / WARN |
@@ -97,6 +97,6 @@ Strengths & Weaknesses / References 按**标题级**匹配（要求作为 `#` �
 - **数值量级合理性**只能做启发式（有限、非全零、非极端量级），无法知道题目真实合理区间——由审查 agent 结合题意判断。
 - **非确定性算法**的结果重跑可能不同，`--rerun` 只验证"可运行"，不验证"数值相等"。
 - **页数估算**基于词数启发式，最终以生成 PDF 为准。
-- **题型→推荐算法映射**内嵌于脚本（A 连续 / B 离散 / C 数据 / D 网络 / E 可持续 / F 政策），与 `assets/README.md` 的"按题型查找"表保持同步；更新资源库时须同步更新脚本。
+- **模型/算法依据**：以 `2.1 Justification` + 文献（DOI）+ 本题数据/机理/约束为准；脚本不维护"题型→推荐算法"表，也不检查是否在预置算法库中。
 - 脚本覆盖不了语义类问题（如结果解读是否自洽、模型推导是否正确、英文表达是否地道）——这些必须由独立审查 agent 基于证据判断。
 - **反防御 / 去报告化**检查是**词面启发式**：能抓 `unfortunately / we could not / we first ... then ...`、`As shown in Figure N` 开头等线索，但判断不了 Weaknesses 是否真的写成"适用边界"、Results 是否真的按 claim 组织、claim 是否与证据对齐——这些由审查 agent 按 `references/论文叙事/自查清单.md`（N/D/M/P/F）取证判断。WARN 是线索，不是判决。

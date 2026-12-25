@@ -2,7 +2,7 @@
 
 > **入口规则**：本文件是建模阶段的默认阅读。只在需要细节时再打开：
 > `references/roles/建模手说明.md`（完整角色说明：工具用法、算法库、模板、常见坑）、
-> `assets/README.md`（算法速查）、`references/建模常见模式.md`（模型组合）、
+> `tools/paper_search`（文献检索与阅读）、`references/建模常见模式.md`（可选模式参考）、
 > `references/Outstanding Thesis/MCM/标签索引.md`（O 奖论文）、
 > `references/论文叙事/论文叙事方法论.md` §2（Narrative Spine 写法）。
 > **冲突时**：官方当届规则 > 本文件 > `references/roles/建模手说明.md`。
@@ -43,7 +43,7 @@
 
 ### 3. 模型选择（美赛核心）
 
-- 先搜集：`assets/README.md`、`references/建模常见模式.md` 是**速查起点，不是白名单**；同时用 `tools/paper_search`：OpenAlex（默认 / 广泛；可 `--year-from` + `--sort`）、arXiv（`arxiv_search.py`，近 1–2 年新预印本）、CrossRef（`crossref_search.py`，免费回退 + DOI 复核）；策略见 `tools/paper_search/references/search_strategy.md`。
+- 先搜集：用 `tools/paper_search`（OpenAlex / arXiv / CrossRef；`--year-from` + `--sort` 找新/权威；策略见 `tools/paper_search/references/search_strategy.md`）检索并做阅读卡；`references/建模常见模式.md` 可作**可选**模式参考（不是算法手册/白名单）。模型与算法来自模型自身能力 + 文献（写 DOI + 本题 justification）；本 skill 不内置算法库。
 - 引用前用 `--doi` 复核；每档至少 1 条近 5 年（创新档优先近 3 年）。
 - 列候选；写 `2.1 Justification of Model Choice`：
   - 每个候选的适用性 / 代价；
@@ -56,7 +56,7 @@
   **保守**（成熟经典 / 低风险）/ **中庸（默认推荐）**（经典 + 一处改进）/ **创新**（新机制或新组合，需文献 + 数据 + 回退）。
 - 每档必须写全：模型 / 算法（2–4 个）、文献（≥1 篇 APA + DOI，不编造）、数据 / 假设、
   可行性（耗时 / 驾驭）、验证方案（误差 / 灵敏度 / 稳定性）、预期得分点与风险、页数预算；创新档另给回退条件。
-- 每档可用库外文献方法；创新档鼓励近 3–5 年文献的新方法 / 新组合（写 DOI + 为什么适合本题）；**不要为命中资源库改模型名**。
+- 每档可用文献方法；创新档鼓励近 3–5 年文献的新方法 / 新组合（写 DOI + 为什么适合本题）。
 - **停下来问用户选一档**（AskUserQuestion 或直接问）；把 Selected / By / Date / 理由写回报告与 project_state。
 - 用户未回复或临近截止：**默认中庸**，记录 `default (no user response)`；不得擅自选创新。
 - 未选的两档留作论文 Model Justification 的候选对比。
@@ -128,5 +128,5 @@
 - 为了显得高级堆模型 → 美赛评委更看重 justification 与可解释性。
 - 只给一个方案 / 不问用户就选创新 → 三档方案（保守 / 中庸 / 创新）交用户选，未回复默认中庸；创新档必须给回退。
 - 方案卡缺文献（无 DOI）或编文献 → 每档至少 1 条可核验来源，查不到写"暂无"。
-- 为了命中资源库而只选库内模型 / 改模型名 → 资源库是速查起点不是白名单；文献方法（DOI + 本题 justification）同样可用。
+- 只靠模型记忆选型、不查文献 / 不写 justification → 模型与算法以文献（DOI）与本题数据 / 机理 / 约束为依据。
 - 详见 `references/常见错误与避坑指南.md` 建模分析阶段。
