@@ -43,11 +43,21 @@
 
 ### 3. 模型选择（美赛核心）
 
-- 列 2–3 个候选；写 `2.1 Justification of Model Choice`：
+- 先搜集：`assets/README.md`（题型→算法）、`references/建模常见模式.md`（组合）、`tools/paper_search` 检索文献（记 DOI）。
+- 列候选；写 `2.1 Justification of Model Choice`：
   - 每个候选的适用性 / 代价；
   - 为什么本题的数据规模 / 机理 / 约束选它；
   - **拒绝为复杂而复杂**；经典可解释优先。
-- 查 `assets/README.md` 的题型→算法表；组合模式见 `references/建模常见模式.md`。
+
+### 3.5 三档方案（创新 / 中庸 / 保守）→ 用户选择（必做）
+
+- 产出三档方案卡，写进 `题目分析报告.md §2.5`（同时写 `project_state.md §3.5`）：
+  **保守**（成熟经典 / 低风险）/ **中庸（默认推荐）**（经典 + 一处改进）/ **创新**（新机制或新组合，需文献 + 数据 + 回退）。
+- 每档必须写全：模型 / 算法（2–4 个）、文献（≥1 篇 APA + DOI，不编造）、数据 / 假设、
+  可行性（耗时 / 驾驭）、验证方案（误差 / 灵敏度 / 稳定性）、预期得分点与风险、页数预算；创新档另给回退条件。
+- **停下来问用户选一档**（AskUserQuestion 或直接问）；把 Selected / By / Date / 理由写回报告与 project_state。
+- 用户未回复或临近截止：**默认中庸**，记录 `default (no user response)`；不得擅自选创新。
+- 未选的两档留作论文 Model Justification 的候选对比。
 
 ### 4. 算法设计
 
@@ -80,7 +90,7 @@
 
 | 文件 | 要求 |
 |---|---|
-| `题目分析报告.md` | 含 1 Problem Analysis / 2 Model Selection（2.1 Justification 有实质内容）/ 3 Algorithm Design / 4 Data Requirements / 5 Validation Plan（error + sensitivity + stability）/ 6 Implementation Requirements（含 6.4 Figure Plan）/ 8 Narrative Spine |
+| `题目分析报告.md` | 含 1 Problem Analysis / 2 Model Selection（2.1 Justification 有实质内容 + 2.5 三档方案与用户选择 Selected）/ 3 Algorithm Design / 4 Data Requirements / 5 Validation Plan（error + sensitivity + stability）/ 6 Implementation Requirements（含 6.4 Figure Plan）/ 8 Narrative Spine |
 | `术语表格.md` | 5 个必需章节；英文术语；符号有 Unit 列 |
 | `数据来源台账.md` | 有外部数据时必建；含 Dataset/URL/Access date/License/Citation |
 | `figure_plan.md` | 每图：Figure 号、子问题、**要捍卫的 claim**、类型、面板角色、源数据；`Palette:` 锁定一组；规划 Figure 1 Our Work |
@@ -107,4 +117,6 @@
 - 假设只列不证 → 每条 assumption + justification + 影响上界。
 - 数据来源写 "public data" → 点名机构 / 数据集 / 访问日期。
 - 为了显得高级堆模型 → 美赛评委更看重 justification 与可解释性。
+- 只给一个方案 / 不问用户就选创新 → 三档方案（保守 / 中庸 / 创新）交用户选，未回复默认中庸；创新档必须给回退。
+- 方案卡缺文献（无 DOI）或编文献 → 每档至少 1 条可核验来源，查不到写"暂无"。
 - 详见 `references/常见错误与避坑指南.md` 建模分析阶段。

@@ -29,6 +29,7 @@ agent_created: true
 | H0 | 确认当届官方规则 + 时间档位 | `project_state.md` §1–2 | — |
 | H1 | O 奖调研（同题型 1–2 篇，只学结构） | `优秀论文调研笔记.md` | ✓ WARN |
 | H2 | Narrative Spine：一句话论证 + headline + claim 表 | `题目分析报告.md §8` + `project_state.md` §3 | ✓ WARN |
+| H2b | 三档方案（创新 / 中庸 / 保守）+ 用户选择 Selected | `题目分析报告.md §2.5` + `project_state.md` §3.5 | ✓ WARN |
 | H3 | 术语表格（英文 + 单位） | `术语表格.md` | ✓ FAIL |
 | H4 | `figure_plan.md`：每图一条 claim + `Palette:` | `figure_plan.md` | ✓ WARN |
 | H5 | 外部数据台账（有外部数据时） | `数据来源台账.md` | ✓ FAIL/WARN |
@@ -43,7 +44,7 @@ agent_created: true
 | 阶段 | 默认手册 | 必产出 | 门禁 |
 |---|---|---|---|
 | 0 赛前 | `playbooks/gates.md` | 官方规则核验、时间锚点、`project_state.md` | — |
-| 1 建模分析 | `playbooks/modeling.md` | 题目分析报告（§8 Narrative Spine）+ 术语表格 + 数据来源台账 + figure_plan | `--stage modeling` |
+| 1 建模分析 | `playbooks/modeling.md` | 题目分析报告（§2.5 三档方案 + 用户选择、§8 Narrative Spine）+ 术语表格 + 数据来源台账 + figure_plan | `--stage modeling` |
 | 2 代码实现 | `playbooks/coding.md` | `qN_solve.py` + `results/` + `figures/` + `README.md` | `--stage programming` |
 | 3 论文撰写 | `playbooks/writing.md` | `paper.md`（Summary Sheet 最后写） | `--stage paper` |
 | 4 AI 报告 | `playbooks/gates.md` + `references/AI使用报告/README.md` | `ai_usage_log.md` + `AI_Use_Report.md` + 正文/References 引用 | 条件触发 |
@@ -113,7 +114,8 @@ agent_created: true
 ### 第一步：建模分析（建模手）
 
 - **默认读** `playbooks/modeling.md`；按需读 `references/roles/建模手说明.md`、`assets/README.md`、`references/建模常见模式.md`、`references/Outstanding Thesis/MCM/标签索引.md`。
-- 产出：`题目分析报告.md`（含 §8 Narrative Spine）+ `术语表格.md` + `数据来源台账.md`（外部数据时）+ `figure_plan.md`。
+- **三档方案**：先搜集模型 / 算法 / 文献（`assets/README.md`、`建模常见模式.md`、`tools/paper_search` 记 DOI），再产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`），**交用户选一档**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比。
+- 产出：`题目分析报告.md`（含 §2.5 三档方案 + 用户选择、§8 Narrative Spine）+ `术语表格.md` + `数据来源台账.md`（外部数据时）+ `figure_plan.md`；更新 `project_state.md §3.5`。
 - 门禁：`python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage modeling --project <项目目录>` → 按档位决定是否启动独立审查 agent。
 
 ### 第二步：代码实现（编程手）
@@ -177,6 +179,7 @@ agent_created: true
 12. **数据可追溯且来源可核验**：外部数据登记 `数据来源台账.md`；题目附件也要引用；拿不到数据就用假设 + 敏感性分析，禁止编造。
 13. **证据是论证工具，不是结果仓库**：每张图/表承担一项论证职责；做了 ≠ 要写；正文只放支撑主线的证据。
 14. **交接即冻结**：终审通过且用户要求后才导出终稿（LaTeX 或 Word 二选一）；转换完成即冻结 `paper.md`，此后只改所选线路的源文件。
+15. **建模先给三档方案**：搜集文献 / 算法 / 模型后，产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（每档含可核验文献 DOI、可行性、验证与风险；创新档给回退），**交用户选择**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比（见 `playbooks/modeling.md` §3.5）。
 
 ## 典型使用场景
 

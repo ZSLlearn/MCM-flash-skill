@@ -38,6 +38,7 @@ python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --p
 | **数据来源可追溯** | `数据来源台账.md`/`data/README.md` 是否存在；含 Dataset/URL/Access date/License/Citation；外部数据缺来源 FAIL | FAIL / WARN |
 | **图表计划** | `figure_plan.md` 是否存在；是否规划 Figure 1 Our Work、子问题图与源数据；`Palette:` 是否记录且全文只用一个配色组 | WARN |
 | **叙事主线（建模）** | `题目分析报告.md` 是否含 `§8 Narrative Spine`（一句话论证 / headline strength / claim–evidence 表） | WARN |
+| **三档方案（建模）** | `题目分析报告.md` 是否含 `§2.5` 三档方案（创新 / 中庸 / 保守）与用户选择（Selected） | WARN |
 | **O 奖调研留痕** | `优秀论文调研笔记.md` 是否存在（Hard step H1） | WARN |
 | **AI 留痕 / 报告** | `ai_usage_log.md` 与 `AI_Use_Report.md` 是否成对（Hard step H9） | WARN / FAIL |
 | **结果正确性/合理性** | `results/*.csv` 可解析、非空、数值有限（无 NaN/Inf）；每个 `qN_solve.py` 有对应结果；误差/敏感性/稳定性三张图齐全；`--rerun` 可重跑 | FAIL / WARN |
