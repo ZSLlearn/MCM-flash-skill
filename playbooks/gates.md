@@ -7,6 +7,8 @@
 
 ## 一、门禁三步（缺一不可）
 
+> **Full 档可选多视角审查**：2–3 个独立 agent 各审一个 lens（证据/数值一致性、文献/引用可核验性、COMAP 合规 + 叙事/反 AI 味），主 agent 按证据合并、**不投票**；Sprint / Emergency 保持单审查或自查。契约见 `references/多agent协作指南.md` C 模式。
+
 > **先过 Hard steps**：`SKILL.md` 的 H0–H10 每一步都要做（完成即在 `project_state.md` 的 `阶段记录` 追加一行）。
 > 跳过步骤 = 门禁不通过；`check_review.py` 能查到的步骤（H1/H2/H3/H4/H5/H9）会在报告里出现 WARN/FAIL。
 

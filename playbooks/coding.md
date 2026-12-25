@@ -53,6 +53,8 @@
 - 运行方式 / 环境 / 随机种子 / 输出文件。
 - **结果 → claim 对应表**：每个结果文件与图标注支撑哪条 claim（与 `figure_plan.md` 一致）。
 
+**可选独立验证（多 agent）**：结果验证 / 复现适合按 `references/多agent协作指南.md` B 模式做盲复算——子 agent 只拿 `results/` 与代码（不给论文结论），独立重算关键数字；无子代理时用独立验证脚本 + `check_review.py`。
+
 ### 4. 自检
 
 ```bash
