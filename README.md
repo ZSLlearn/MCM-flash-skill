@@ -54,7 +54,7 @@
 - 🔄 **三阶段协作**：建模分析、代码实现、论文撰写，各司其职
 - 🎓 **指导教师把关**：赛前思路启发 + 三阶段门禁审查 + 终稿全面审查，不通过不放行
 - 🌐 **全英文产出**：论文 Markdown 正文、图表文字、术语表一律英文，Summary 单独打磨
-- 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法
+- 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法（速查起点，不是白名单；库外文献方法可用，写 DOI + justification）
 - 💻 **代码模板**：Python 代码模板，符合美赛正文可读的出版级图表标准
 - 🧭 **默认执行手册**：`playbooks/{modeling,coding,writing,gates}.md` + `project_state.template.md`——每个阶段默认只读 1 个手册 + 1–2 个按需文档；角色长文档保留为深入参考。门禁按剩余时间分 Full / Sprint / Emergency 三档，附"最低可提交路径"
 - 📄 **论文规范**：美赛专用模板，包含 Summary Sheet、Assumptions、Model Justification、Sensitivity/Error/Stability、Strengths & Weaknesses 等必写章节，符合 25 页硬约束

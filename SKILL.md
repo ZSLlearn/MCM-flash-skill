@@ -114,7 +114,7 @@ agent_created: true
 ### 第一步：建模分析（建模手）
 
 - **默认读** `playbooks/modeling.md`；按需读 `references/roles/建模手说明.md`、`assets/README.md`、`references/建模常见模式.md`、`references/Outstanding Thesis/MCM/标签索引.md`。
-- **三档方案**：先搜集模型 / 算法 / 文献（`assets/README.md`、`建模常见模式.md`、`tools/paper_search` 记 DOI），再产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`），**交用户选一档**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比。
+- **三档方案**：先搜集模型 / 算法 / 文献（`assets/README.md`、`建模常见模式.md` 是**速查起点，不是白名单**；`tools/paper_search` 记 DOI），再产出 **保守 / 中庸（默认推荐）/ 创新** 三档方案（`题目分析报告.md §2.5`），**交用户选一档**并记录 Selected；未回复默认中庸；未选两档作为 Model Justification 的候选对比。
 - 产出：`题目分析报告.md`（含 §2.5 三档方案 + 用户选择、§8 Narrative Spine）+ `术语表格.md` + `数据来源台账.md`（外部数据时）+ `figure_plan.md`；更新 `project_state.md §3.5`。
 - 门禁：`python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage modeling --project <项目目录>` → 按档位决定是否启动独立审查 agent。
 
@@ -154,7 +154,7 @@ agent_created: true
 | 论文模板 / 排版 | `references/美赛论文模板.md` | `references/美赛论文排版规范.md` |
 | 常见错误 | `references/常见错误与避坑指南.md` | — |
 | 英文化 | `references/英文化工作流.md` | — |
-| 算法 | `assets/README.md` | `assets/01..07-*.md`、`references/建模常见模式.md` |
+| 算法 | `assets/README.md` | `assets/01..07-*.md`、`references/建模常见模式.md`（**速查，不是白名单**；库外文献方法可用，写 DOI + justification） |
 | O 奖论文 | `references/Outstanding Thesis/MCM/标签索引.md` | `README.md`、`_summary_raw.txt` |
 | 数据源 / 台账 | `tools/data_sources/SKILL.md` | `catalog.json`、`check_ledger.py`、台账模板 |
 | 图表 / 示意图 | `tools/figure/SKILL.md` | `scripts/plot_style.py`、`scripts/figure_audit.py`、`assets/figure-templates/README.md` |
