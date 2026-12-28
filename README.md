@@ -167,7 +167,7 @@ flowchart LR
 - **数据源目录**：`tools/data_sources` 按题型/领域检索公开数据集（`--fast` 只出无需账号/订阅/重格式的源），附获取协议、来源台账模板与 `check_ledger.py` 检查。
 - **终稿导出双线**：A 线 `tools/latex/` 默认使用 MCM_Latex2026（mcmthesis）模板，自动校验 25 页、字体嵌入、内嵌 DPI、子问题覆盖并合并成控制号命名的 PDF；B 线 `tools/docx/` 生成 `完整论文.docx`，含 Summary Sheet、控制号页眉、Word 原生 OMML 公式，由用户在 Word 中另存 PDF。两条线都是交接后 `paper.md` 冻结，改动只进所选线路的源文件。
 - **AI 合规**：各阶段门禁冻结时写 `ai_usage_log.md`，提交前落定正文行内引用、References 工具条目与 `AI_Use_Report.md`（25 页之后，不计页数）。
-- **O 奖语料**：24 篇 2022/2023 美赛 O 奖论文 + 12 篇 Summary 原文，供对照学习。
+- **O 奖语料**：30 篇 2022/2023/2025 美赛 O 奖论文 + 18 篇 Summary 原文，供对照学习。
 - **避坑指南**：`references/常见错误与避坑指南.md` 整理 6 项致命错误、25 个常见错误（含防御性写作、实验报告腔）、时间管理建议与提交前检查清单。
 - **附带子 skill**：`tools/` 含 docx、pdf、xlsx、paper_search、data_sources、review、figure、latex；各目录自带 `SKILL.md` 与脚本。
 
@@ -219,7 +219,7 @@ MCM-flash-skill/
 │   │   ├── 编程手说明.md       # 代码实现阶段工作细则
 │   │   └── 论文手说明.md       # 论文撰写阶段工作细则
 │   ├── Outstanding Thesis/     # 优秀论文资源库
-│   │   ├── MCM/                # 美赛 O 奖论文 24 篇（2022/2023）
+│   │   ├── MCM/                # 美赛 O 奖论文 30 篇（2022/2023/2025）
 │   │   │   ├── 标签索引.md
 │   │   │   └── _summary_raw.txt
 │   │   └── README.md
@@ -254,7 +254,7 @@ MCM-flash-skill/
         └── templates/schematic/
 ```
 
-> 安装时可裁剪：如果工作区里还有开发素材目录（如 `参考论文/`、`_参考skill/`），它们不属于 skill 本体，不必一起拷贝。24 篇 O 奖论文已精选进 `references/Outstanding Thesis/MCM/`。
+> 安装时可裁剪：如果工作区里还有开发素材目录（如 `参考论文/`、`_参考skill/`），它们不属于 skill 本体，不必一起拷贝。30 篇 O 奖论文已精选进 `references/Outstanding Thesis/MCM/`。
 
 ### 使用提醒
 
@@ -364,6 +364,7 @@ papers = scholar.search_papers("linear programming optimization")
 - `tools/paper_search` 升级：OpenAlex / arXiv / CrossRef 三个免费来源，支持年份过滤、引用/日期排序、`--doi` 复核与阅读卡。
 - 新增 `references/论文叙事/`（反防御 + 去报告化）、`references/多agent协作指南.md`；论文手新增算法正确性自检与引用诚实规则。
 - 新增 `tools/review/scripts/check_links.py`（内部链接自检）与 NOAI 英文适配。
+- 参考论文库新增 6 篇 2025 年 O 奖论文（A–F 各 1 篇，来源 Running-Turtle1/MCM-ICM）；标签索引、Summary 语料与检索表同步更新。
 
 ### 2026-09 美赛版
 
